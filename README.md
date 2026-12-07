@@ -78,12 +78,19 @@ PostgreSQL pool when it finishes.
 
 ## Deploy to Render
 
-The included `render.yaml` defines a web service and PostgreSQL database.
-Create a public GitHub repository, push this branch, then connect that
-repository in the Render dashboard and deploy the Blueprint. Render supplies
-`DATABASE_URL`; the start command applies the schema and sample seed before
-starting the API. After deployment, set the deployed service URL as the
-`servers` URL in `openapi.yaml` if you want Swagger UI to issue live requests.
+The included `render.yaml` defines a free web service and a free PostgreSQL
+database for preview deployments. Connect the GitHub repository in the Render
+dashboard and deploy the Blueprint from the branch you want to preview. Render
+supplies `DATABASE_URL`; the start command applies the schema and sample seed
+before starting the API.
+
+**The free PostgreSQL database expires 30 days after creation.** After its
+expiration grace period, Render deletes the database and its data. Free
+services are for previews, not production. Back up any data you need before
+the database expires. For a longer-lived deployment, choose a paid PostgreSQL
+plan in Render and review the current price before creating it. After
+deployment, set the deployed service URL as the `servers` URL in `openapi.yaml`
+if you want Swagger UI to issue live requests.
 
 ## Project layout
 

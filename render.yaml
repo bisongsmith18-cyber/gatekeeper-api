@@ -17,4 +17,4 @@ databases:
   - name: gatekeeper-db
     databaseName: gatekeeper
     user: gatekeeper
-    plan: basic-256mb
+    plan: free
